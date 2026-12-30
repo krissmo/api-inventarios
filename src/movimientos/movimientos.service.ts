@@ -8,29 +8,24 @@ import { Prisma, TipoMovimiento } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateMovimientoDto } from './dto/create-movimiento.dto.js';
 import { QueryMovimientoDto } from './dto/query-movimiento.dto.js';
-
 @Injectable()
 export class MovimientosService {
   constructor(private readonly prisma: PrismaService) {}
-
-  async create(dto: CreateMovimientoDto) {
+  async create(dto: CreateMovimientoDto, usuarioId?: number) {
     return this.prisma.$transaction(async (tx) => {
       const producto = await tx.producto.findUnique({
         where: { id: dto.productoId },
       });
-
       if (!producto) {
         throw new NotFoundException(
           `El producto con id ${dto.productoId} no existe`,
         );
       }
-
       if (!producto.activo) {
         throw new BadRequestException(
           'No se pueden registrar movimientos en un producto inactivo',
         );
       }
-
       if (dto.tipo === TipoMovimiento.ENTRADA) {
         await tx.producto.update({
           where: { id: dto.productoId },
@@ -46,20 +41,19 @@ export class MovimientosService {
             stockActual: { decrement: dto.cantidad },
           },
         });
-
         if (result.count === 0) {
           throw new ConflictException(
             'Stock insuficiente para realizar la salida',
           );
         }
       }
-
       return tx.movimiento.create({
         data: {
           productoId: dto.productoId,
           tipo: dto.tipo,
           cantidad: dto.cantidad,
           motivo: dto.motivo,
+          usuarioId,
         },
         include: {
           producto: {
@@ -70,26 +64,29 @@ export class MovimientosService {
               stockActual: true,
             },
           },
+          usuario: {
+            select: {
+              id: true,
+              nombre: true,
+              email: true,
+            },
+          },
         },
       });
     });
   }
-
   async findAll(query: QueryMovimientoDto) {
     const page = query.page ?? 1;
     const limit = query.limit ?? 10;
     const skip = (page - 1) * limit;
-
     const where: Prisma.MovimientoWhereInput = {};
 
     if (query.productoId !== undefined) {
       where.productoId = query.productoId;
     }
-
     if (query.tipo !== undefined) {
       where.tipo = query.tipo;
     }
-
     if (query.desde || query.hasta) {
       where.creadoEn = {};
       if (query.desde) {
@@ -99,7 +96,6 @@ export class MovimientosService {
         where.creadoEn.lte = new Date(query.hasta);
       }
     }
-
     const [total, data] = await Promise.all([
       this.prisma.movimiento.count({ where }),
       this.prisma.movimiento.findMany({
@@ -112,13 +108,19 @@ export class MovimientosService {
               nombre: true,
             },
           },
+          usuario: {
+            select: {
+              id: true,
+              nombre: true,
+              email: true,
+            },
+          },
         },
         orderBy: { creadoEn: 'desc' },
         skip,
         take: limit,
       }),
     ]);
-
     return {
       data,
       meta: {
@@ -129,7 +131,6 @@ export class MovimientosService {
       },
     };
   }
-
   findOne(id: number) {
     return this.prisma.movimiento.findUniqueOrThrow({
       where: { id },
@@ -142,10 +143,16 @@ export class MovimientosService {
             stockActual: true,
           },
         },
+        usuario: {
+          select: {
+            id: true,
+            nombre: true,
+            email: true,
+          },
+        },
       },
     });
   }
-
   async findByProducto(productoId: number, query: QueryMovimientoDto) {
     const producto = await this.prisma.producto.findUnique({
       where: { id: productoId },

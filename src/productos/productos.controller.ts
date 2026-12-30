@@ -9,28 +9,29 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
-import { ApiOperation, ApiTags } from '@nestjs/swagger';
-import { MovimientosService } from '../movimientos/movimientos.service.js';
+import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { Rol } from '@prisma/client';
+import { Roles } from '../auth/decorators/roles.decorator.js';
 import { QueryMovimientoDto } from '../movimientos/dto/query-movimiento.dto.js';
+import { MovimientosService } from '../movimientos/movimientos.service.js';
 import { CreateProductoDto } from './dto/create-producto.dto.js';
 import { QueryProductoDto } from './dto/query-producto.dto.js';
 import { UpdateProductoDto } from './dto/update-producto.dto.js';
 import { ProductosService } from './productos.service.js';
-
 @ApiTags('Productos')
+@ApiBearerAuth()
 @Controller('productos')
 export class ProductosController {
   constructor(
     private readonly productosService: ProductosService,
     private readonly movimientosService: MovimientosService,
   ) {}
-
   @Post()
-  @ApiOperation({ summary: 'Crear un nuevo producto' })
+  @Roles(Rol.ADMIN)
+  @ApiOperation({ summary: 'Crear un nuevo producto (solo ADMIN)' })
   create(@Body() dto: CreateProductoDto) {
     return this.productosService.create(dto);
   }
-
   @Get()
   @ApiOperation({ summary: 'Listar productos con paginación y filtros' })
   findAll(@Query() query: QueryProductoDto) {
@@ -50,16 +51,17 @@ export class ProductosController {
     return this.movimientosService.findByProducto(id, query);
   }
   @Patch(':id')
-  @ApiOperation({ summary: 'Actualizar datos del producto (sin stockActual)' })
+  @Roles(Rol.ADMIN)
+  @ApiOperation({ summary: 'Actualizar datos del producto (solo ADMIN)' })
   update(
     @Param('id', ParseIntPipe) id: number,
     @Body() dto: UpdateProductoDto,
   ) {
     return this.productosService.update(id, dto);
   }
-
   @Delete(':id')
-  @ApiOperation({ summary: 'Eliminar un producto' })
+  @Roles(Rol.ADMIN)
+  @ApiOperation({ summary: 'Eliminar un producto (solo ADMIN)' })
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.productosService.remove(id);
   }
