@@ -27,6 +27,7 @@ describe('HealthController (e2e)', () => {
       .expect((res) => {
         expect(res.body.status).toBe('ok');
         expect(res.body.servicio).toBe('api-inventarios');
+        expect(res.body.database).toBe('ok');
         expect(typeof res.body.timestamp).toBe('string');
       });
   });
