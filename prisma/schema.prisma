@@ -7,10 +7,29 @@ datasource db {
 }
 
 model Categoria {
-  id          Int      @id @default(autoincrement())
-  nombre      String   @unique
+  id          Int        @id @default(autoincrement())
+  nombre      String     @unique
   descripcion String?
-  creadoEn    DateTime @default(now())
+  creadoEn    DateTime   @default(now())
+  productos   Producto[]
 
   @@map("categorias")
+}
+
+model Producto {
+  id            Int       @id @default(autoincrement())
+  sku           String    @unique
+  nombre        String
+  descripcion   String?
+  precio        Decimal   @db.Decimal(10, 2)
+  stockActual   Int       @default(0)
+  stockMinimo   Int       @default(5)
+  activo        Boolean   @default(true)
+  creadoEn      DateTime  @default(now())
+  actualizadoEn DateTime  @updatedAt
+  categoriaId   Int
+  categoria     Categoria @relation(fields: [categoriaId], references: [id])
+
+  @@index([categoriaId])
+  @@map("productos")
 }

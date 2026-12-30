@@ -1,0 +1,23 @@
+meta {
+name: CrearProducto
+type: http
+seq: 2
+}
+post {
+url: {{baseUrl}}/productos
+body: json
+auth: none
+}
+
+
+body:json {
+{
+"sku": "SKU-001",
+"nombre": "Teclado Mecánico RGB",
+"descripcion": "Teclado mecánico compacto",
+"precio": 49.99,
+"stockInicial": 10,
+"stockMinimo": 3,
+"categoriaId": 1
+}
+}
