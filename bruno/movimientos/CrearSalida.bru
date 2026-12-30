@@ -1,0 +1,18 @@
+meta {
+name: CrearSalida
+type: http
+seq: 2
+}
+post {
+url: {{baseUrl}}/movimientos
+body: json
+auth: none
+}
+body:json {
+{
+"productoId": 1,
+"tipo": "SALIDA",
+"cantidad": 2,
+"motivo": "Despacho a sucursal"
+}
+}

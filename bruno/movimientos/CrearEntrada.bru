@@ -1,0 +1,18 @@
+meta {
+name: CrearEntrada
+type: http
+seq: 1
+}
+post {
+url: {{baseUrl}}/movimientos
+body: json
+auth: none
+}
+body:json {
+{
+"productoId": 1,
+"tipo": "ENTRADA",
+"cantidad": 5,
+"motivo": "Reposición de bodega"
+}
+}

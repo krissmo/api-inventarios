@@ -6,6 +6,11 @@ datasource db {
   provider = "postgresql"
 }
 
+enum TipoMovimiento {
+  ENTRADA
+  SALIDA
+}
+
 model Categoria {
   id          Int        @id @default(autoincrement())
   nombre      String     @unique
@@ -17,19 +22,33 @@ model Categoria {
 }
 
 model Producto {
-  id            Int       @id @default(autoincrement())
-  sku           String    @unique
+  id            Int          @id @default(autoincrement())
+  sku           String       @unique
   nombre        String
   descripcion   String?
-  precio        Decimal   @db.Decimal(10, 2)
-  stockActual   Int       @default(0)
-  stockMinimo   Int       @default(5)
-  activo        Boolean   @default(true)
-  creadoEn      DateTime  @default(now())
-  actualizadoEn DateTime  @updatedAt
+  precio        Decimal      @db.Decimal(10, 2)
+  stockActual   Int          @default(0)
+  stockMinimo   Int          @default(5)
+  activo        Boolean      @default(true)
+  creadoEn      DateTime     @default(now())
+  actualizadoEn DateTime     @updatedAt
   categoriaId   Int
-  categoria     Categoria @relation(fields: [categoriaId], references: [id])
+  categoria     Categoria    @relation(fields: [categoriaId], references: [id])
+  movimientos   Movimiento[]
 
   @@index([categoriaId])
   @@map("productos")
+}
+
+model Movimiento {
+  id         Int            @id @default(autoincrement())
+  tipo       TipoMovimiento
+  cantidad   Int
+  motivo     String?
+  creadoEn   DateTime       @default(now())
+  productoId Int
+  producto   Producto       @relation(fields: [productoId], references: [id])
+
+  @@index([productoId])
+  @@map("movimientos")
 }
