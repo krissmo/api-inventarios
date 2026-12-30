@@ -1,0 +1,17 @@
+meta {
+name: RegisterBodeguero
+type: http
+seq: 2
+}
+post {
+url: {{baseUrl}}/auth/register
+body: json
+auth: none
+}
+body:json {
+{
+"email": "bodeguero@inventarios.com",
+"password": "Bodega1234!",
+"nombre": "Carlos Bodeguero"
+}
+}

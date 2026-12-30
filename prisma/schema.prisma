@@ -11,6 +11,24 @@ enum TipoMovimiento {
   SALIDA
 }
 
+enum Rol {
+  ADMIN
+  BODEGUERO
+}
+
+model Usuario {
+  id          Int          @id @default(autoincrement())
+  email       String       @unique
+  password    String
+  nombre      String
+  rol         Rol          @default(BODEGUERO)
+  activo      Boolean      @default(true)
+  creadoEn    DateTime     @default(now())
+  movimientos Movimiento[]
+
+  @@map("usuarios")
+}
+
 model Categoria {
   id          Int        @id @default(autoincrement())
   nombre      String     @unique
@@ -48,7 +66,10 @@ model Movimiento {
   creadoEn   DateTime       @default(now())
   productoId Int
   producto   Producto       @relation(fields: [productoId], references: [id])
+  usuarioId  Int?
+  usuario    Usuario?       @relation(fields: [usuarioId], references: [id])
 
   @@index([productoId])
+  @@index([usuarioId])
   @@map("movimientos")
 }
