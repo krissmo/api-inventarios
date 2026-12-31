@@ -33,3 +33,9 @@ API RESTful segura y escalable desarrollada con NestJS, Prisma y Supabase para e
 
 ## Integración App Móvil
 * Cliente móvil desarrollado en Flutter (`0957499593-eng/inventarios_app`).
+
+### Notas para Clientes Móviles (Flutter)
+
+* Todas las respuestas paginadas siguen el formato estándar `{ data, meta }`.
+* Enviar cabecera `Authorization: Bearer <accessToken>` en todas las rutas protegidas.
+* Los códigos HTTP de error (`400`, `401`, `403`, `404`, `409`, `429`) devuelven `{ statusCode, message, error }` listos para mostrar en interfaz móvil.
