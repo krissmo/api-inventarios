@@ -39,3 +39,8 @@ API RESTful segura y escalable desarrollada con NestJS, Prisma y Supabase para e
 * Todas las respuestas paginadas siguen el formato estándar `{ data, meta }`.
 * Enviar cabecera `Authorization: Bearer <accessToken>` en todas las rutas protegidas.
 * Los códigos HTTP de error (`400`, `401`, `403`, `404`, `409`, `429`) devuelven `{ statusCode, message, error }` listos para mostrar en interfaz móvil.
+
+## Equipo de Desarrollo
+
+* **Arquitectura Backend, Prisma, Seguridad y Render:** Kristel (`krissmo`)
+* **Pruebas de Integración Móvil y Documentación de Contrato:** Stefania (`0957499593-eng`)
