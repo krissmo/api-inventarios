@@ -30,3 +30,6 @@ API RESTful segura y escalable desarrollada con NestJS, Prisma y Supabase para e
 * `GET | POST | PATCH | DELETE /categorias` — Gestión de categorías (escritura solo `ADMIN`).
 * `GET | POST | PATCH | DELETE /productos` — Gestión paginada de productos y filtros (escritura solo `ADMIN`).
 * `GET | POST /movimientos` y `GET /productos/:id/movimientos` — Registro transaccional de entradas y salidas de stock (`ADMIN` y `BODEGUERO`).
+
+## Integración App Móvil
+* Cliente móvil desarrollado en Flutter (`0957499593-eng/inventarios_app`).
