@@ -5,8 +5,8 @@ API RESTful segura y escalable desarrollada con NestJS, Prisma y Supabase para e
 ## Despliegue en Producción (Render)
 
 * **URL Base de la API:** `https://api-inventarios-4dua.onrender.com`
-* **Health Check:** `https://api-inventarios-4dua.onrender.com`
-* **Documentación Swagger:** `https://api-inventarios-4dua.onrender.com`
+* **Health Check:** `https://api-inventarios-4dua.onrender.com/health`
+* **Documentación Swagger:** `https://api-inventarios-4dua.onrender.com/docs`
 
 ## Credenciales Iniciales de Prueba
 
