@@ -1,0 +1,11 @@
+meta {
+  name: FiltrarBajoStock
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/productos?bajoStock=true&soloActivos=true
+  body: none
+  auth: none
+}
